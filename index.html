@@ -1,0 +1,338 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cutstock</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f5f7;
+        color: #172639;
+        font:
+          15px system-ui,
+          sans-serif;
+      }
+      header {
+        background: #132539;
+        color: white;
+      }
+      nav,
+      main {
+        max-width: 1160px;
+        margin: auto;
+        padding: 0 24px;
+      }
+      nav,
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      nav {
+        height: 66px;
+      }
+      strong {
+        font-size: 21px;
+        letter-spacing: -0.6px;
+      }
+      strong i {
+        color: #63e0c0;
+        margin-right: 10px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      main {
+        padding-block: 32px;
+        display: grid;
+        grid-template-columns: 314px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      aside,
+      section {
+        background: white;
+        border: 1px solid #dce2e7;
+        border-radius: 14px;
+        padding: 24px;
+        min-width: 0;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font-size: 21px;
+        letter-spacing: -0.55px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      label,
+      small,
+      p,
+      footer {
+        font-size: 13px;
+        color: #536478;
+      }
+      input,
+      button {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #d5dfe6;
+        border-radius: 7px;
+        background: white;
+        padding: 9px 11px;
+        min-width: 0;
+      }
+      input {
+        width: 100%;
+      }
+      button {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      button:hover {
+        background: #edf4f6;
+      }
+      nav button {
+        background: none;
+        border-color: #647585;
+        padding: 5px 10px;
+      }
+      nav button:hover {
+        background: #284059;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 12px 1.6fr 1fr 28px;
+        gap: 9px;
+        align-items: center;
+        margin-bottom: 9px;
+      }
+      .row button,
+      #reset {
+        border: none;
+        padding: 4px;
+        color: #546275;
+      }
+      .row button {
+        font-size: 20px;
+      }
+      .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 20px 0 8px;
+      }
+      .pair input {
+        margin-top: 6px;
+        font-size: 16px;
+      }
+      p {
+        line-height: 1.5;
+        margin: 8px 0 18px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #e2e8ed;
+        margin: 20px 0;
+      }
+      .wide {
+        width: 100%;
+        margin-top: 5px;
+      }
+      #run {
+        background: #116653;
+        color: white;
+        border: none;
+        padding: 13px;
+        margin-top: 16px;
+      }
+      #run:hover {
+        background: #084b3c;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 24px 0 15px;
+        gap: 10px;
+      }
+      .metrics div {
+        background: #f1f5f8;
+        padding: 14px;
+        border-radius: 9px;
+        overflow-wrap: anywhere;
+      }
+      .metrics b {
+        display: block;
+        font-size: 26px;
+        letter-spacing: -1px;
+        margin-top: 3px;
+      }
+      .note {
+        background: #e0f6ef;
+        color: #125945;
+        padding: 11px 14px;
+        border-radius: 7px;
+        font-size: 14px;
+      }
+      .warn {
+        background: #fff2d9;
+        color: #754408;
+      }
+      .bar {
+        display: flex;
+        height: 39px;
+        border-radius: 5px;
+        overflow: hidden;
+        background: repeating-linear-gradient(
+          120deg,
+          #e1e7ec 0 2px,
+          #f6f8fa 2px 6px
+        );
+        margin: 7px 0;
+      }
+      .bar b {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        font: 600 13px system-ui;
+        box-shadow: inset -1px 0 white;
+        flex: none;
+      }
+      .piece {
+        margin-top: 19px;
+        break-inside: avoid;
+      }
+      .piece .line {
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 20px;
+        line-height: 1.6;
+      }
+      .scale {
+        margin-top: 22px;
+        background: repeating-linear-gradient(
+            90deg,
+            #9aacbb 0 1px,
+            transparent 1px 5%
+          )
+          bottom/100% 6px no-repeat;
+        padding-bottom: 9px;
+      }
+      @media (max-width: 880px) {
+        main {
+          grid-template-columns: 1fr;
+          padding: 14px;
+          gap: 14px;
+        }
+        aside,
+        section {
+          padding: 16px;
+        }
+        .metrics div {
+          padding: 8px;
+        }
+        .metrics b {
+          font-size: 20px;
+        }
+        .metrics small {
+          font-size: 11px;
+        }
+        .bar b {
+          font-size: 11px;
+        }
+      }
+      @media print {
+        aside,
+        header,
+        .actions {
+          display: none;
+        }
+        main {
+          display: block;
+          padding: 0;
+        }
+        section {
+          border: 0;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i>///</i> Cutstock</strong>
+        <div class="line">
+          <a href="https://github.com/osmantugraseker35-lab/cut-stock"
+            >GitHub ↗</a
+          ><button id="lang"></button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <form id="form">
+          <div class="line">
+            <h2 data-t="Stock|Profil"></h2>
+            <button type="button" id="reset" data-t="Example|Örnek"></button>
+          </div>
+          <div class="pair">
+            <label
+              ><span data-t="Length (mm)|Boy (mm)"></span
+              ><input
+                id="stock"
+                required
+                type="number"
+                min="1"
+                max="1000000" /></label
+            ><label
+              ><span data-t="Gap (mm)|Ara pay (mm)"></span
+              ><input id="gap" required type="number" min="0"
+            /></label>
+          </div>
+          <p
+            data-t="Gap applies only between pieces. Allow separately for end cuts.|Pay yalnızca parçalar arasına eklenir. Uç kesimleri için ayrıca pay bırakın."
+          ></p>
+          <hr />
+          <h2 data-t="Parts|Parçalar"></h2>
+          <br />
+          <div class="row">
+            <i></i><small data-t="Length (mm)|Boy (mm)"></small
+            ><small data-t="Quantity|Adet"></small>
+          </div>
+          <div id="rows"></div>
+          <button
+            id="add"
+            class="wide"
+            type="button"
+            data-t="+ Add size|+ Ölçü ekle"
+          ></button>
+          <button
+            id="run"
+            class="wide"
+            data-t="Optimize cuts →|Kesimleri hesapla →"
+          ></button>
+        </form>
+      </aside>
+      <section id="out" aria-live="polite"></section>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
