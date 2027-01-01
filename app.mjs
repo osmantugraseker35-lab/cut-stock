@@ -42,20 +42,107 @@ function message(text) {
 }
 function invalidate() {
   worker?.terminate();
+  clearIssues();
   message(
     "Run the optimizer to update your plan.|Planı güncellemek için yeniden hesaplayın.",
   );
+}
+function clearIssues() {
+  document.querySelectorAll(".issue").forEach((x) => x.remove());
+  document.querySelectorAll("[aria-invalid]").forEach((x) => {
+    x.removeAttribute("aria-invalid");
+    x.removeAttribute("aria-describedby");
+  });
+}
+function validate(stock, gap, list) {
+  const issues = [];
+  const addIssue = (field, text) => issues.push({ field, text });
+  const validLength = (n) => Number.isInteger(n) && n > 0 && n <= 1e12;
+  const lengthHint =
+    "Enter a whole length from 1 to 1,000,000,000,000 mm.|1 ile 1.000.000.000.000 mm arasında tam sayı girin.";
+  if (!validLength(stock)) addIssue($("stock"), lengthHint);
+  if (
+    !$("gap").value ||
+    !Number.isInteger(gap) ||
+    gap < 0 ||
+    (validLength(stock) && gap > stock)
+  )
+    addIssue(
+      $("gap"),
+      "Enter a whole gap from 0 up to the stock length.|Ara pay 0 ile profil boyu arasında tam sayı olmalı.",
+    );
+  if (!list.length) {
+    message("Add at least one part.|En az bir parça ekleyin.");
+    return false;
+  }
+  let longest = 0,
+    total = 0;
+  list.forEach(([length, count], i) => {
+    const [size, qty] = rows.children[i].querySelectorAll("input");
+    if (!validLength(length)) addIssue(size, lengthHint);
+    else if (validLength(stock) && length > stock) {
+      longest = Math.max(length, longest);
+      addIssue(
+        size,
+        `Row ${i + 1}: ${length} mm exceeds ${stock} mm by ${length - stock} mm.|Satır ${i + 1}: ${length} mm, ${stock} mm profil boyunu ${length - stock} mm aşıyor.`,
+      );
+    }
+    if (!Number.isInteger(count) || count < 1 || count > 500)
+      addIssue(
+        qty,
+        "Enter a whole quantity from 1 to 500.|Adet 1 ile 500 arasında tam sayı olmalı.",
+      );
+    else total += count;
+  });
+  if (total > 500)
+    addIssue(
+      rows.lastElementChild.children[2],
+      `Total: ${total} pieces. Reduce the order to 500 or fewer.|Toplam ${total} parça var. En fazla 500 parça girin.`,
+    );
+  if (!issues.length) return true;
+  render = () => {
+    clearIssues();
+    out.replaceChildren();
+    const summary = document.createElement("div");
+    summary.className = "note warn";
+    summary.textContent = t(issues[0].text);
+    out.append(summary);
+    issues.forEach(({ field, text }, i) => {
+      const hint = document.createElement("span");
+      hint.className = "issue";
+      hint.id = "issue-" + i;
+      hint.textContent = t(text);
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", hint.id);
+      field.parentElement.append(hint);
+    });
+    if (longest) {
+      const button = document.createElement("button");
+      button.id = "resize";
+      button.textContent = t(
+        `Use ${longest} mm stock for all bars|Tüm profillerin boyunu ${longest} mm yap`,
+      );
+      button.onclick = () => {
+        $("stock").value = longest;
+        run();
+      };
+      out.append(button);
+    }
+  };
+  render();
+  issues[0].field.focus();
+  return false;
 }
 $("form").oninput = invalidate;
 function add(length = "", count = 1) {
   const row = document.createElement("div");
   row.className = "row";
-  row.innerHTML = `<i class="dot"></i><input data-label="Length|Boy" type="number" required min="1" max="1000000" value="${length}"><input data-label="Quantity|Adet" required type="number" min="1" max="500" value="${count}"><button type="button" data-label="Remove|Kaldır">×</button>`;
+  row.innerHTML = `<i class="dot"></i><input data-label="Length|Boy" type="number" required min="1" max="1000000000000" value="${length}"><input data-label="Quantity|Adet" required type="number" min="1" max="500" value="${count}"><button type="button" data-label="Remove|Kaldır">×</button>`;
   row
     .querySelectorAll("[data-label]")
     .forEach((x) => x.setAttribute("aria-label", t(x.dataset.label)));
   rows.append(row);
-  row.lastChild.onclick = () => {
+  row.querySelector("button").onclick = () => {
     row.remove();
     invalidate();
   };
@@ -73,13 +160,14 @@ function run() {
     +r.children[1].value,
     +r.children[2].value,
   ]);
+  if (!validate(stock, gap, list)) return;
   const palette = new Map();
   list.forEach(([x], i) => {
     if (!palette.has(x)) palette.set(x, colors[i % colors.length]);
     rows.children[i].firstChild.style.background = palette.get(x);
   });
   message("Searching…|Hesaplanıyor…");
-  worker = new Worker("./worker.mjs", { type: "module" });
+  worker = new Worker("./worker.mjs?v=4", { type: "module" });
   worker.onerror = () =>
     message(
       "Worker failed. Reload and retry.|Hesaplama başarısız. Sayfayı yenileyin.",
@@ -87,7 +175,7 @@ function run() {
   worker.onmessage = ({ data: r }) => {
     if (!r) {
       message(
-        "Use 1–500 pieces. No piece or gap can exceed stock length.|1–500 parça girin. Parça boyu ve ara pay profil boyunu geçemez.",
+        "Could not calculate this plan. Reload and retry.|Plan hesaplanamadı. Sayfayı yenileyip tekrar deneyin.",
       );
       return;
     }
@@ -151,4 +239,3 @@ function example() {
 }
 $("reset").onclick = example;
 example();
-

@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Cutstock</title>
     <style>
+      input[aria-invalid="true"] {
+        border-color: #b53423;
+        background: #fff5f2;
+      }
+      .issue {
+        grid-column: 2/-1;
+        font-size: 13px;
+        color: #a12b1f;
+        overflow-wrap: anywhere;
+      }
+      #out button#resize {
+        margin-top: 14px;
+        height: auto;
+        white-space: normal;
+      }
       * {
         box-sizing: border-box;
       }
@@ -288,7 +303,7 @@
     </header>
     <main>
       <aside>
-        <form id="form">
+        <form id="form" novalidate>
           <div class="line">
             <h2 data-t="Stock|Profil"></h2>
             <button type="button" id="reset" data-t="Example|Örnek"></button>
@@ -301,7 +316,7 @@
                 required
                 type="number"
                 min="1"
-                max="1000000" /></label
+                max="1000000000000" /></label
             ><label
               ><span data-t="Gap (mm)|Ara pay (mm)"></span
               ><input id="gap" required type="number" min="0"
@@ -333,7 +348,6 @@
       </aside>
       <section id="out" aria-live="polite"></section>
     </main>
-    <script type="module" src="app.mjs?v=3"></script>
+    <script type="module" src="app.mjs?v=4"></script>
   </body>
 </html>
-

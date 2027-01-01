@@ -1,5 +1,6 @@
 export function solve(stock, gap, rows, budget = 200000) {
-  const positive = (n) => Number.isInteger(n) && n > 0 && n <= 1000000;
+  // Even 500 pieces with a full-length gap stay below Number.MAX_SAFE_INTEGER.
+  const positive = (n) => Number.isInteger(n) && n > 0 && n <= 1e12;
   if (
     !positive(stock) ||
     !Number.isInteger(gap) ||

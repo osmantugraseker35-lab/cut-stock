@@ -71,3 +71,14 @@ test("1000 seeded cases match subset DP and conserve material", () => {
     assert.equal(r.total + r.spacing + r.remaining, r.bars.length * stock);
   }
 });
+test("large stock and full-size parts", () => {
+  assert.equal(
+    solve(12312312, 3, [
+      [23123, 1],
+      [2600, 4],
+    ]).bars.length,
+    1,
+  );
+  assert.equal(solve(1e12, 1e12, [[1e12, 500]]).remaining, 0);
+  assert.throws(() => solve(1e12 + 1, 0, [[1, 1]]));
+});
