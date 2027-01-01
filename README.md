@@ -1,6 +1,6 @@
 # Cutstock
 
-[Try the planner](https://osmantugraseker35-lab.github.io/cut-stock/?lang=en) · [Türkçe demo](https://osmantugraseker35-lab.github.io/cut-stock/?lang=tr) · [Türkçe açıklama](#türkçe)
+[Try the planner](https://osmantugraseker35-lab.github.io/cut-stock/) · [Türkçe açıklama](#türkçe)
 
 Plan straight cuts from equal-length stock in your browser. Enter lengths and quantities, compare the plan with first fit decreasing, then print the layout or export each piece's start and end coordinates as CSV. No uploads or runtime dependencies.
 
@@ -33,8 +33,9 @@ The test suite checks 1,000 seeded orders of up to eight pieces against an indep
 
 ## Türkçe
 
-Cutstock, aynı boydaki profillerden istenen parçaları en az kaç profille çıkarabileceğinizi hesaplar. Boyları ve adetleri girin, kesim planını yazdırın veya başlangıç ve bitiş ölçülerini CSV olarak indirin. Hesaplama tarayıcıda yapılır.
+Türkçe için sağ üstteki **TR** düğmesine basın. Cutstock, aynı boydaki profillerden istenen parçaları en az kaç profille çıkarabileceğinizi hesaplar. Boyları ve adetleri girin, kesim planını yazdırın veya başlangıç ve bitiş ölçülerini CSV olarak indirin. Hesaplama tarayıcıda yapılır.
 
 Örnekte ilk yerleştirme 6 profil kullanır. Arama algoritması aynı 17 parçayı 5 profile sığdırır. Arama sınırına ulaşılırsa uygulama bulunan planı ve kanıtlanan alt sınırı gösterir.
 
 En fazla 500 parça girilebilir. Ölçüler tam sayı ve milimetre cinsindendir. Ara pay yalnızca parçalar arasına eklenir. Uç düzeltme, son parçayı ayırma ve bağlama paylarını ayrıca hesaba katın.
+

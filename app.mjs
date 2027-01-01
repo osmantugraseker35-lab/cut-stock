@@ -1,6 +1,10 @@
 const $ = (id) => document.getElementById(id);
 const url = new URL(location.href);
-let tr = url.searchParams.get("lang") === "tr";
+let tr = false;
+if (url.searchParams.has("lang")) {
+  url.searchParams.delete("lang");
+  history.replaceState(null, "", url);
+}
 const t = (s) => s.split("|")[+tr];
 function translate() {
   document.documentElement.lang = tr ? "tr" : "en";
@@ -15,8 +19,6 @@ function translate() {
 translate();
 $("lang").onclick = () => {
   tr = !tr;
-  url.searchParams.set("lang", tr ? "tr" : "en");
-  history.replaceState(null, "", url);
   translate();
   render();
 };
@@ -149,3 +151,4 @@ function example() {
 }
 $("reset").onclick = example;
 example();
+
